@@ -1,23 +1,25 @@
-import { cn } from '@/lib/utils';
 import { ButtonHTMLAttributes, forwardRef } from 'react';
+import { cn } from '@/lib/utils';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   loading?: boolean;
 }
 
-const variantClasses = {
+const variantMap: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary: 'btn-primary',
   secondary: 'btn-secondary',
+  ghost: 'btn-ghost',
   danger: 'btn-danger',
-  ghost: 'hover:bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors',
+  outline: 'btn-brand-outline',
 };
 
-const sizeClasses = {
-  sm: 'text-xs px-3 py-1.5',
-  md: 'text-sm px-4 py-2',
-  lg: 'text-base px-6 py-3',
+const sizeMap: Record<NonNullable<ButtonProps['size']>, string> = {
+  sm: 'btn-sm',
+  md: 'btn-md',
+  lg: 'btn-lg',
+  xl: 'btn-xl',
 };
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -25,10 +27,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     <button
       ref={ref}
       disabled={disabled || loading}
-      className={cn(variantClasses[variant], sizeClasses[size], className)}
+      className={cn(variantMap[variant], sizeMap[size], className)}
       {...props}
     >
-      {loading ? <span className="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin mr-2 align-middle" /> : null}
+      {loading && (
+        <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin shrink-0" />
+      )}
       {children}
     </button>
   )

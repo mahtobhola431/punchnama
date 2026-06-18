@@ -12,6 +12,7 @@ export interface User {
   role: UserRole;
   avatar?: string;
   bio?: string;
+  isActive?: boolean;
 }
 
 export interface AuthState {
@@ -67,7 +68,9 @@ export interface Script {
   seller: User;
   previewText: string;
   isPublished: boolean;
+  isApproved: boolean;
   isFlagged: boolean;
+  buyers: string[];
   contentUrl?: string;
   createdAt: string;
 }
